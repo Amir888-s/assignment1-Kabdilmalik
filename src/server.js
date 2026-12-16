@@ -18,16 +18,48 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && url.pathname === '/api/books') {
-      const books = await readAll();
+  let books = await readAll();
 
-      res.writeHead(200);
-      res.end(JSON.stringify({
-        count: books.length,
-        data: books
-      }));
-      return;
-    }
+  const author = url.searchParams.get('author');
 
+  if (author !== null) {
+    books = books.filter((book) => {
+      return book.author.toLowerCase() === author.toLowerCase();
+    });
+  }
+
+  res.writeHead(200);
+  res.end(JSON.stringify({
+    count: books.length,
+    data: books
+  }));
+  return;
+}
+const bookMatch = url.pathname.match(/^\/api\/books\/([^/]+)$/);
+
+if (req.method === 'GET' && bookMatch) {
+  const id = bookMatch[1];
+  const books = await readAll();
+
+  const book = books.find((book) => book.id === id);
+
+  if (!book) {
+    res.writeHead(404);
+    res.end(JSON.stringify({
+      error: {
+        status: 404,
+        message: 'Book not found'
+      }
+    }));
+    return;
+  }
+
+  res.writeHead(200);
+  res.end(JSON.stringify({
+    data: book
+  }));
+  return;
+}
     res.writeHead(404);
     res.end(JSON.stringify({
       error: {
