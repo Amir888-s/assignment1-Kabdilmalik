@@ -1,0 +1,47 @@
+[
+  {
+    "id": "39dd0fd1-34a4-434f-a920-4f439346d116",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "year": 1937,
+    "isRead": true,
+    "createdAt": "2026-12-16T12:00:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  },
+  {
+    "id": "693bc7bb-3567-429a-b3bd-1326dcb65f56",
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949,
+    "isRead": false,
+    "createdAt": "2026-12-16T12:00:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  },
+  {
+    "id": "6222ec25-706c-4be3-9174-b508ad058a68",
+    "title": "Animal Farm",
+    "author": "George Orwell",
+    "year": 1945,
+    "isRead": true,
+    "createdAt": "2026-12-16T12:00:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  },
+  {
+    "id": "ac948412-1f25-4e04-80b6-415885b995dc",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "year": 1813,
+    "isRead": false,
+    "createdAt": "2026-12-16T12:00:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  },
+  {
+    "id": "fe824e84-fc54-451e-af2b-7c52691a2611",
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupery",
+    "year": 1943,
+    "isRead": true,
+    "createdAt": "2026-12-16T12:00:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  }
+]
