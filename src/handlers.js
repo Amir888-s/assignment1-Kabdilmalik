@@ -16,7 +16,8 @@ function getInfo(req, res) {
         'GET /api/books/:id',
         'POST /api/books',
         'PUT /api/books/:id',
-        'PATCH /api/books/:id'
+        'PATCH /api/books/:id',
+        'DELETE /api/books/:id'
       ]
     }
   });
@@ -177,11 +178,33 @@ async function patchBook(req, res, id) {
   });
 }
 
+async function deleteBook(req, res, id) {
+  const books = await readAll();
+  const index = books.findIndex((book) => book.id === id);
+
+  if (index === -1) {
+    sendJson(res, 404, {
+      error: {
+        status: 404,
+        message: 'Book not found'
+      }
+    });
+    return;
+  }
+
+  books.splice(index, 1);
+  await writeAll(books);
+
+  res.writeHead(204);
+  res.end();
+}
+
 module.exports = {
   getInfo,
   getBooks,
   getBook,
   createBook,
   replaceBook,
-  patchBook
+  patchBook,
+  deleteBook
 };

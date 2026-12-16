@@ -1,0 +1,5 @@
+$kind: collection
+description: Kabdilmalik Amir, SE-2532. Run requests in order. Create book saves its generated ID for the update and delete requests.
+variables:
+  baseUrl: http://localhost:3000
+  bookId: ""

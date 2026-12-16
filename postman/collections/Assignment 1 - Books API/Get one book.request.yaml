@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/39dd0fd1-34a4-434f-a920-4f439346d116"
+method: GET
+order: 3000

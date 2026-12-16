@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"Dune","author":"Frank Herbert","year":1965,"isRead":false}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Book created', function () {
+        pm.response.to.have.status(201);
+      });
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('bookId', pm.response.json().data.id);
+      }
+    language: text/javascript
+order: 4000

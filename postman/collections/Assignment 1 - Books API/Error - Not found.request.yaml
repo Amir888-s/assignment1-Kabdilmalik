@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/unknown"
+method: GET
+order: 10000

@@ -4,7 +4,8 @@ const {
   getBook,
   createBook,
   replaceBook,
-  patchBook
+  patchBook,
+  deleteBook
 } = require('./handlers');
 
 const { sendJson } = require('./utils');
@@ -20,7 +21,7 @@ async function route(req, res) {
   } else if (url.pathname === '/api/books') {
     allowedMethods = ['GET', 'POST'];
   } else if (bookMatch) {
-    allowedMethods = ['GET', 'PUT', 'PATCH'];
+    allowedMethods = ['GET', 'PUT', 'PATCH', 'DELETE'];
   } else {
     sendJson(res, 404, {
       error: {
@@ -64,6 +65,9 @@ async function route(req, res) {
   if (req.method === 'PATCH') {
     return patchBook(req, res, id);
   }
+  if (req.method === 'DELETE') {
+    return deleteBook(req, res, id);
+  } 
 
   return getBook(req, res, id);
 }

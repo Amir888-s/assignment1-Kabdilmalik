@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"year":1200,"isRead":"yes"}'
+order: 9000

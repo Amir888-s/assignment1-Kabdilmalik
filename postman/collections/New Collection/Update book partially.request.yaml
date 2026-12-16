@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/books/540c46f8-ff79-4697-8496-9f0119f28a38
+method: PATCH
+body:
+  type: json
+  content: "{\r\n  \"isRead\": false\r\n}"
+order: 6000

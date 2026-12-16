@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/{{bookId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"Dune","author":"Frank Herbert","year":1965,"isRead":true}'
+order: 5000

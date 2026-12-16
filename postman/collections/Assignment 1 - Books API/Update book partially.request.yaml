@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/{{bookId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"isRead":false}'
+order: 6000
