@@ -1,4 +1,11 @@
-const { getInfo, getBooks, getBook } = require('./handlers');
+const {
+  getInfo,
+  getBooks,
+  getBook,
+  createBook
+} = require('./handlers');
+
+const { sendJson } = require('./utils');
 
 async function route(req, res) {
   const url = new URL(req.url, 'http://localhost');
@@ -6,33 +13,31 @@ async function route(req, res) {
 
   let allowedMethods;
 
-  if (
-    url.pathname === '/' ||
-    url.pathname === '/api/books' ||
-    bookMatch
-  ) {
+  if (url.pathname === '/') {
+    allowedMethods = ['GET'];
+  } else if (url.pathname === '/api/books') {
+    allowedMethods = ['GET', 'POST'];
+  } else if (bookMatch) {
     allowedMethods = ['GET'];
   } else {
-    res.writeHead(404);
-    res.end(JSON.stringify({
+    sendJson(res, 404, {
       error: {
         status: 404,
         message: 'Route not found'
       }
-    }));
+    });
     return;
   }
 
   if (!allowedMethods.includes(req.method)) {
-    res.writeHead(405, {
-      Allow: allowedMethods.join(', ')
-    });
-    res.end(JSON.stringify({
+    sendJson(res, 405, {
       error: {
         status: 405,
         message: 'Method not allowed'
       }
-    }));
+    }, {
+      Allow: allowedMethods.join(', ')
+    });
     return;
   }
 
@@ -41,6 +46,10 @@ async function route(req, res) {
   }
 
   if (url.pathname === '/api/books') {
+    if (req.method === 'POST') {
+      return createBook(req, res);
+    }
+
     return getBooks(req, res, url);
   }
 

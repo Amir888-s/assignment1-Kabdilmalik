@@ -1,20 +1,23 @@
-const { readAll } = require('./storage');
+const { randomUUID } = require('crypto');
+const { readAll, writeAll } = require('./storage');
+const { parseBody, sendJson } = require('./utils');
+const { validateBook } = require('./validate');
 
 function getInfo(req, res) {
-  res.writeHead(200);
-  res.end(JSON.stringify({
+  sendJson(res, 200, {
     data: {
-      fullName: 'YOUR FULL NAME',
-      group: 'YOUR GROUP',
+      fullName: 'Kabdilmalik Amir',
+      group: 'SE-2532',
       variant: 1,
       resource: 'books',
       endpoints: [
         'GET /',
         'GET /api/books?author=<author>',
-        'GET /api/books/:id'
+        'GET /api/books/:id',
+        'POST /api/books'
       ]
     }
-  }));
+  });
 }
 
 async function getBooks(req, res, url) {
@@ -27,11 +30,10 @@ async function getBooks(req, res, url) {
     });
   }
 
-  res.writeHead(200);
-  res.end(JSON.stringify({
+  sendJson(res, 200, {
     count: books.length,
     data: books
-  }));
+  });
 }
 
 async function getBook(req, res, id) {
@@ -39,20 +41,58 @@ async function getBook(req, res, id) {
   const book = books.find((book) => book.id === id);
 
   if (!book) {
-    res.writeHead(404);
-    res.end(JSON.stringify({
+    sendJson(res, 404, {
       error: {
         status: 404,
         message: 'Book not found'
       }
-    }));
+    });
     return;
   }
 
-  res.writeHead(200);
-  res.end(JSON.stringify({
+  sendJson(res, 200, {
     data: book
-  }));
+  });
 }
 
-module.exports = { getInfo, getBooks, getBook };
+async function createBook(req, res) {
+  const body = await parseBody(req);
+  const { errors, data } = validateBook(body);
+
+  if (errors.length > 0) {
+    sendJson(res, 400, {
+      error: {
+        status: 400,
+        message: 'Validation failed',
+        details: errors
+      }
+    });
+    return;
+  }
+
+  const now = new Date().toISOString();
+
+  const book = {
+    id: randomUUID(),
+    ...data,
+    createdAt: now,
+    updatedAt: now
+  };
+
+  const books = await readAll();
+  books.push(book);
+  await writeAll(books);
+
+  sendJson(res, 201, {
+    data: book
+  }, {
+    Location: `/api/books/${book.id}`
+  });
+}
+
+module.exports = {
+  getInfo,
+  getBooks,
+  getBook,
+  createBook
+};

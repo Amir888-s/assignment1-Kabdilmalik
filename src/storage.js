@@ -18,4 +18,14 @@ async function readAll() {
   }
 }
 
-module.exports = { readAll };
+async function writeAll(books) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+
+  await fs.writeFile(
+    filePath,
+    JSON.stringify(books, null, 2),
+    'utf8'
+  );
+}
+
+module.exports = { readAll, writeAll };

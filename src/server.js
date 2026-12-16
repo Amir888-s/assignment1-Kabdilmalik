@@ -1,5 +1,6 @@
 const http = require('http');
 const { route } = require('./router');
+const { sendJson } = require('./utils');
 
 const PORT = process.env.PORT || 3000;
 
@@ -20,15 +21,20 @@ const server = http.createServer(async (req, res) => {
   try {
     await route(req, res);
   } catch (error) {
-    console.error(error);
+    const status = error.status === 400 ? 400 : 500;
 
-    res.writeHead(500);
-    res.end(JSON.stringify({
+    if (status === 500) {
+      console.error(error);
+    }
+
+    sendJson(res, status, {
       error: {
-        status: 500,
-        message: 'Internal server error'
+        status,
+        message: status === 400
+          ? error.message
+          : 'Internal server error'
       }
-    }));
+    });
   }
 });
 

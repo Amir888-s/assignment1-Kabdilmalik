@@ -43,5 +43,14 @@
     "isRead": true,
     "createdAt": "2026-12-16T12:00:00.000Z",
     "updatedAt": "2026-12-16T12:00:00.000Z"
+  },
+  {
+    "id": "431fc5bb-3c05-4436-b06a-6476f32bbda0",
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "year": 1965,
+    "isRead": false,
+    "createdAt": "2026-12-16T17:41:18.838Z",
+    "updatedAt": "2026-12-16T17:41:18.838Z"
   }
 ]
